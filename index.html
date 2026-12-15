@@ -193,7 +193,7 @@ footer{padding:34px 0 50px;color:var(--mute);font-size:14px;border-top:1px solid
  .b{font-size:15px}
  .alert{display:none}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation-iteration-count:1!important}}
 </style>
 </head>
 <body>
@@ -324,7 +324,7 @@ const mob=()=>innerWidth<=860;
 
 /* smooth scroll */
 let lenis=null;
-if(!reduce&&window.Lenis){lenis=new Lenis({duration:1.25,smoothWheel:true,wheelMultiplier:.9});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf);
+if(window.Lenis){lenis=new Lenis({duration:1.25,smoothWheel:true,wheelMultiplier:.9});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf);
  $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{offset:0})}}))}
 
 const prog=(el)=>{const r=el.getBoundingClientRect();const tot=el.offsetHeight-innerHeight;return tot>0?cl(-r.top/tot):(r.top<=0?1:0)};
@@ -382,7 +382,7 @@ function pilotF(p){pr.textContent='$'+Math.round(149*ease(seg(p,.05,.4)));const 
 const ei=$('#endin');function endF(p){const t=ease(seg(p,0,.45));ei.style.opacity=t;ei.style.transform=`scale(${lerp(.85,1,t)})`}
 
 const scenes=[[hero,heroF],[$('#demo'),demoF],[$('#how'),howF],[$('#lang'),langF],[$('#pilot'),pilotF],[$('#end'),endF]];
-function frame(){bg();for(const [el,f] of scenes){const r=el.getBoundingClientRect();if(r.bottom>-innerHeight&&r.top<innerHeight*2)f(reduce?1:prog(el))}}
+function frame(){bg();for(const [el,f] of scenes){const r=el.getBoundingClientRect();if(r.bottom>-innerHeight&&r.top<innerHeight*2)f(prog(el))}}
 let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{frame();tick=false})}},{passive:true});
 addEventListener('resize',frame);
 if(lenis)lenis.on('scroll',frame);

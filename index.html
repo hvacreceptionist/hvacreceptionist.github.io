@@ -194,6 +194,7 @@ footer{padding:34px 0 50px;color:var(--mute);font-size:14px;border-top:1px solid
  .alert{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{animation-iteration-count:1!important}}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;background:#0f172a;color:#fff;border:1px solid rgba(255,255,255,.15);padding:12px 18px;border-radius:12px;font-size:14px;z-index:99;transition:.35s;pointer-events:none}#toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
@@ -285,8 +286,8 @@ footer{padding:34px 0 50px;color:var(--mute);font-size:14px;border-top:1px solid
 <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Daily check-ins the first week</li>
 </ul>
 <p class="fine">After the pilot: $497 setup and $297 per month, billed monthly, cancel anytime. No revenue promises.</p>
-<a class="btn pri" href="mailto:kaio.hvacreceptionist@gmail.com?subject=HVAC%20AI%20receptionist%20pilot">Start the pilot</a>
-<p style="font-size:14px;color:#475569;text-align:center;margin:12px 0 0">or email <a class="mail" href="mailto:kaio.hvacreceptionist@gmail.com">kaio.hvacreceptionist@gmail.com</a></p>
+<a class="btn pri js-mail" href="mailto:kaio.hvacreceptionist@gmail.com?subject=HVAC%20AI%20receptionist%20pilot&amp;body=Hi%2C%20I%27d%20like%20to%20try%20the%2014-day%20pilot.%0A%0ACompany%3A%20%0ACity%3A%20%0APhone%3A%20">Start the pilot</a>
+<p style="font-size:14px;color:#475569;text-align:center;margin:12px 0 0">or email <a class="mail js-mail" href="mailto:kaio.hvacreceptionist@gmail.com">kaio.hvacreceptionist@gmail.com</a></p>
 </div>
 </div></div></section>
 
@@ -305,7 +306,7 @@ footer{padding:34px 0 50px;color:var(--mute);font-size:14px;border-top:1px solid
 <h2>Hear it yourself.<br>It takes 60 seconds.</h2>
 <p class="sub">Call the demo line and pretend your AC just stopped working. Try English or Spanish.</p>
 <div class="ctas"><a class="btn pri" href="tel:+16592360364">Call (659) 236-0364</a></div>
-<a class="mailbig" href="mailto:kaio.hvacreceptionist@gmail.com">kaio.hvacreceptionist@gmail.com</a>
+<a class="mailbig js-mail" href="mailto:kaio.hvacreceptionist@gmail.com">kaio.hvacreceptionist@gmail.com</a>
 </div></div></section>
 </main>
 
@@ -391,6 +392,19 @@ const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.
 $('#wave').innerHTML=Array.from({length:17},(_,i)=>`<span style="--h:${8+Math.round(22*Math.exp(-(((i-8)/4.5)**2)))}px;animation-delay:${(i*.07).toFixed(2)}s"></span>`).join('');
 let s=0;setInterval(()=>{s++;$('#tm').textContent='AI receptionist · '+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
 }
+
+/* email buttons: phones open the mail app; computers open Gmail in a new tab (mailto often does nothing there) */
+(()=>{const t=document.createElement('div');t.id='toast';document.body.appendChild(t);
+ const toast=m=>{t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),3200)};
+ const touch=matchMedia('(pointer:coarse)').matches;
+ document.querySelectorAll('.js-mail').forEach(a=>a.addEventListener('click',e=>{
+  const u=new URL(a.href),to=u.pathname,q=u.searchParams;
+  navigator.clipboard&&navigator.clipboard.writeText(to).catch(()=>{});
+  if(touch){toast('Opening your email app… Address copied: '+to);return}
+  e.preventDefault();
+  const g='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(to)+(q.get('subject')?'&su='+encodeURIComponent(q.get('subject')):'')+(q.get('body')?'&body='+encodeURIComponent(q.get('body')):'');
+  window.open(g,'_blank','noopener');toast('Email address copied: '+to);
+ }))})();
 </script>
 </body>
 </html>

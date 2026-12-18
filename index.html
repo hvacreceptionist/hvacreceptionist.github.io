@@ -277,7 +277,7 @@ footer{padding:34px 0 50px;color:var(--mute);font-size:14px;border-top:1px solid
 </div></div></section>
 
 <section class="scene" id="pilot" data-bg="#2a1a0c"><div class="stage"><div class="wrap pilot">
-<div><div class="kicker">14-day pilot</div><h2>Try it on your real calls.</h2><div class="price" id="price">$0</div><p class="sub">Set up in 48 hours, no setup fee for the pilot. We track answered calls and booked jobs, so you see what it does before you commit.</p></div>
+<div><div class="kicker">14-day paid pilot</div><h2>Try it on your real calls.</h2><div class="price" id="price">$149</div><p class="sub">A one-time $149 for 14 days on your real calls. Set up in 48 hours. We track answered calls and booked jobs, so you see what it does before you commit.</p></div>
 <div class="card" id="card"><h3>The pilot includes</h3>
 <ul id="checks">
 <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>A U.S. phone number and an AI receptionist trained on your business</li>
@@ -285,8 +285,8 @@ footer{padding:34px 0 50px;color:var(--mute);font-size:14px;border-top:1px solid
 <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>A text or email summary after every call</li>
 <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="3" aria-hidden="true"><path d="m5 12 5 5L20 7"/></svg>Daily check-ins the first week</li>
 </ul>
-<p class="fine">After the pilot: $497 setup and $297 per month, billed monthly, cancel anytime. No revenue promises.</p>
-<a class="btn pri js-mail" href="mailto:kaio.hvacreceptionist@gmail.com?subject=HVAC%20AI%20receptionist%20pilot&amp;body=Hi%2C%20I%27d%20like%20to%20try%20the%2014-day%20pilot.%0A%0ACompany%3A%20%0ACity%3A%20%0APhone%3A%20">Start the pilot</a>
+<p class="fine">Pilot: $149 one-time for 14 days. After the pilot: $497 setup and $297 per month, billed monthly, cancel anytime. No revenue promises.</p>
+<a class="btn pri js-mail" href="mailto:kaio.hvacreceptionist@gmail.com?subject=HVAC%20AI%20receptionist%20pilot&amp;body=Hi%2C%20I%27d%20like%20to%20start%20the%20%24149%2014-day%20pilot.%0A%0ACompany%3A%20%0ACity%3A%20%0APhone%3A%20">Start the pilot – $149</a>
 <p style="font-size:14px;color:#475569;text-align:center;margin:12px 0 0">or email <a class="mail js-mail" href="mailto:kaio.hvacreceptionist@gmail.com">kaio.hvacreceptionist@gmail.com</a></p>
 </div>
 </div></div></section>
@@ -377,7 +377,7 @@ function howF(p){const q=p*4;sts.forEach((el,i)=>{const d=q-i-.5;const o=cl(1-Ma
 const bs=$$('.b');function langF(p){bs.forEach((b,i)=>{const t=ease(seg(p,.1+i*.17,.22+i*.17));b.style.opacity=t;b.style.transform=`translateY(${(1-t)*40}px) scale(${.94+.06*t})`})}
 /* pilot */
 const pr=$('#price'),card=$('#card'),lis=$$('#checks li');
-function pilotF(p){pr.textContent='$'+Math.round(149*ease(seg(p,.05,.4)));const c=ease(seg(p,.15,.45));card.style.opacity=c;card.style.transform=`translateX(${(1-c)*(mob()?0:120)}px) translateY(${mob()?(1-c)*60:0}px) rotate(${(1-c)*4}deg)`;
+function pilotF(p){pr.style.opacity=.35+.65*ease(seg(p,.05,.3));const c=ease(seg(p,.15,.45));card.style.opacity=c;card.style.transform=`translateX(${(1-c)*(mob()?0:120)}px) translateY(${mob()?(1-c)*60:0}px) rotate(${(1-c)*4}deg)`;
  lis.forEach((l,i)=>l.classList.toggle('on',p>.45+i*.08))}
 /* end */
 const ei=$('#endin');function endF(p){const t=ease(seg(p,0,.45));ei.style.opacity=t;ei.style.transform=`scale(${lerp(.85,1,t)})`}
